@@ -28,13 +28,10 @@ else
     echo "You are super user."
 fi
  
-cd /etc/yum.repos.d/grafana.repo &>>$LOGFILE
-VALIDATE $? "Moving to grafa repo"
+# cd /etc/yum.repos.d/grafana.repo &>>$LOGFILE
+# VALIDATE $? "Moving to grafa repo"
 
 sudo yum install -y https://dl.grafana.com/grafana/release/12.3.0/grafana_12.3.0_19497075765_linux_amd64.rpm &>>$LOGFILE
-VALIDATE $? "installing grafana"
-
-dnf install grafana -y &>>$LOGFILE
 VALIDATE $? "Installed Grafana"
 
 systemctl daemon-reload &>>$LOGFILE
